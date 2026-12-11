@@ -477,6 +477,8 @@ For each company, Pluto's side compiles:
 - The company's browser brand and identity.
 - The company's public browser-release repository.
 
+Pluto also sets the dashboard's name and logo on central. The server picks them up at its next sync, within 5 minutes, and the maintainer configures nothing for it. The server needs `app-v1.2.3` or newer to show them; an older one shows Pluto.
+
 The browser updater reads only that company's release line. A server release and a browser release are independent unless Pluto changes the policy contract or raises `MIN_CLIENT_VERSION`. Test a real browser update from version N to N+1; installing N+1 fresh does not prove auto-update.
 
 ## Common failures
@@ -522,6 +524,7 @@ Keep one access-controlled record with:
 - Backup destination, encryption/retention owner, last successful backup, and last tested restore.
 - Maintenance window, monitoring owner, and escalation contact.
 - Browser brand, compiled API origin, public release repository, installed version, and N to N+1 update evidence.
+- Dashboard brand name, or "Pluto" when none is set.
 - Known warnings and the approved incident recovery procedure.
 
 Never record the company-admin password, standalone sync key, GHCR token, database password, JWT secret, password-encryption key, or face-binding key in the handoff document.
